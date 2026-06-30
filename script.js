@@ -92,7 +92,14 @@ document.addEventListener("DOMContentLoaded", function() {
         let animationReady = false;
         
         // Resize canvas to cover screen
+        let lastWidth = window.innerWidth;
         function resizeCanvas() {
+            // Prevent canvas clearing & jumpiness on mobile due to URL bar expanding/contracting (which triggers resize on Y)
+            if (window.innerWidth < 992 && window.innerWidth === lastWidth) {
+                return;
+            }
+            lastWidth = window.innerWidth;
+            
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             if (imagesLoaded > 0 && images[currentIndex] && images[currentIndex].complete) {
@@ -148,8 +155,9 @@ document.addEventListener("DOMContentLoaded", function() {
             images.push(img);
         }
         
-        // Scroll listener for sequence playback
-        window.addEventListener('scroll', () => {
+        let ticking = false;
+        
+        function handleScroll() {
             if (!scrollSection) return;
             
             const rect = scrollSection.getBoundingClientRect();
@@ -167,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function() {
             
             if (targetIndex !== currentIndex && images[targetIndex] && images[targetIndex].complete) {
                 currentIndex = targetIndex;
-                requestAnimationFrame(() => renderImage(currentIndex));
+                renderImage(currentIndex);
             }
             
             // Fade text on scroll
@@ -176,6 +184,15 @@ document.addEventListener("DOMContentLoaded", function() {
                 const textFader = Math.max(0, 1 - (scrollProgress * 3));
                 heroText.style.opacity = textFader;
                 heroText.style.transform = `translateY(${scrollProgress * 50}px)`;
+            }
+            ticking = false;
+        }
+
+        // Scroll listener for sequence playback
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(handleScroll);
+                ticking = true;
             }
         });
     }
