@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership | GYM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .pricing-card {
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .pricing-tag {
+            background: var(--accent-red);
+            color: white;
+            padding: 5px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+        .accordion-button { background-color: var(--bg-secondary); color: white; border-bottom: 1px solid #333; }
+        .accordion-button:not(.collapsed) { background-color: var(--bg-secondary); color: var(--accent-red); box-shadow: none; }
+        .accordion-item { background-color: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .accordion-body { color: var(--text-secondary); background: transparent; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark" id="mainNav" style="z-index: 1050;">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">GYM</a>
+            
+            <div class="d-flex align-items-center order-lg-3">
+                <a class="btn btn-primary px-2 py-1 ms-auto me-2" style="font-size: 0.75rem;" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20ready%20to%20book%20a%20demo" target="_blank">BOOK NOW</a>
+                <button class="navbar-toggler border-0 px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="programs.html">PROGRAMS</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="membership.html">MEMBERSHIP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">TRAINERS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">GALLERY</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-4 pb-5 text-center">
+        <div class="container pt-3" data-aos="fade-up">
+            <span class="super-title">GYM</span>
+            <h1 class="display-2 fw-bold mb-4">THE ELITE <span class="text-accent">CIRCLE</span></h1>
+            <p class="mb-5 mx-auto text-muted lead" style="max-width: 700px;">Access a sanctuary of absolute performance. Designed for those who demand excellence in every fiber of their training existence.</p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary">EXPLORE TIERS</button>
+                <button class="btn btn-outline-light">BOOK A TOUR</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pricing Grid -->
+    <section class="py-5 bg-tertiary">
+        <div class="container py-5">
+            <div class="row g-4 align-items-center">
+                
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card p-4 h-100 text-center">
+                        <h5 class="text-uppercase mb-4">STARTER</h5>
+                        <h2 class="display-6 fw-bold mb-4">₹9,999 <span class="fs-6 text-muted">/MO</span></h2>
+                        <ul class="list-unstyled text-start small mb-4 ms-2">
+                            <li class="mb-3"><span class="text-accent me-2">✔</span> 24/7 Global Access</li>
+                            <li class="mb-3"><span class="text-accent me-2">✔</span> Locker Access</li>
+                            <li class="mb-3 text-muted text-decoration-line-through"><span class="text-muted me-2">×</span> Group Classes</li>
+                        </ul>
+                        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20subscribe%20to%20the%20Starter%20MEMBERSHIP" target="_blank" class="btn btn-outline-light w-100 mt-auto">CHOOSE PLAN</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card p-4 h-100 text-center">
+                        <h5 class="text-uppercase mb-4">STANDARD</h5>
+                        <h2 class="display-6 fw-bold mb-4">₹14,999 <span class="fs-6 text-muted">/MO</span></h2>
+                        <ul class="list-unstyled text-start small mb-4 ms-2">
+                            <li class="mb-3"><span class="text-accent me-2">✔</span> All Starter Benefits</li>
+                            <li class="mb-3"><span class="text-accent me-2">✔</span> 5 Group Classes/mo</li>
+                            <li class="mb-3"><span class="text-accent me-2">✔</span> Basic Health Audit</li>
+                        </ul>
+                        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20subscribe%20to%20the%20Standard%20MEMBERSHIP" target="_blank" class="btn btn-outline-light w-100 mt-auto">CHOOSE PLAN</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="300" style="z-index: 2;">
+                    <div class="pricing-card p-4 h-100 text-center position-relative glow-card py-5">
+                        <div class="pricing-tag">MOST POPULAR</div>
+                        <h5 class="text-uppercase mb-4 mt-2">PREMIUM</h5>
+                        <h2 class="display-6 fw-bold mb-4 text-accent">₹24,999 <span class="fs-6 text-muted">/MO</span></h2>
+                        <ul class="list-unstyled text-start small mb-4 ms-2">
+                            <li class="mb-3"><span class="text-accent me-2">⚡</span> Unlimited Classes</li>
+                            <li class="mb-3"><span class="text-accent me-2">⚡</span> Recovery Suite Access</li>
+                            <li class="mb-3"><span class="text-accent me-2">⚡</span> Nutrition Protocol</li>
+                        </ul>
+                        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20subscribe%20to%20the%20Premium%20MEMBERSHIP" target="_blank" class="btn btn-primary w-100 mt-auto">JOIN THE ELITE</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="pricing-card p-4 h-100 text-center border-accent mt-3 mt-lg-0">
+                        <h5 class="text-uppercase mb-4">VIP</h5>
+                        <h2 class="display-6 fw-bold mb-4">₹49,999 <span class="fs-6 text-muted">/MO</span></h2>
+                        <ul class="list-unstyled text-start small mb-4 ms-2">
+                            <li class="mb-3"><span class="text-accent me-2">♦</span> Personal Concierge</li>
+                            <li class="mb-3"><span class="text-accent me-2">♦</span> 1-on-1 Training Sessions</li>
+                            <li class="mb-3"><span class="text-accent me-2">♦</span> Private Suite Access</li>
+                        </ul>
+                        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20subscribe%20to%20the%20VIP%20MEMBERSHIP" target="_blank" class="btn btn-outline-light text-accent border-accent w-100 mt-auto" style="border-color: var(--accent-red) !important;">INQUIRE NOW</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5">
+        <div class="container py-5 border-top border-dark">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="display-4 fw-bold mb-3">CLARITY ON <span class="text-accent">EXCELLENCE</span></h2>
+                    <p class="text-muted">Everything you need to know about joining the KULT elite performance community.</p>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button rounded-0 fw-bold header-font" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    CAN I FREEZE MY MEMBERSHIP?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, Elite Circle members can pause their memberships for up to 60 days per calendar year. VIP members enjoy unlimited freezing privileges with 24-hour notice.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-0 fw-bold header-font" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    WHAT DOES THE RECOVERY SUITE INCLUDE?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    It includes full access to cryotherapy chambers, infrared saunas, sports massage therapy, and percussion therapy tools.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-bottom-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-0 fw-bold header-font" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    IS THERE A JOINING FEE?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, an initial architectural assessment and onboarding fee of ₹5,000 applies to Starter and Standard tiers. This is waived for Premium and VIP level access.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Block Minimal -->
+    <footer id="contact" class="py-5 mt-5" style="background:#000;">
+        <div class="container text-center border-top border-dark pt-5">
+            <h2 class="text-accent fw-bold display-4 mb-4">GYM</h2>
+            <div class="d-flex flex-wrap justify-content-center gap-3 text-muted small text-uppercase mb-4">
+                <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+            </div>
+            <div class="text-muted small">© 2024 GYM. ALL RIGHTS RESERVED.</div>
+        </div>
+    </footer>
+
+    <!-- Flow to Next Page -->
+    <div class="flow-next d-lg-none">
+        <a href="trainers.html">Continue to Trainers <span class="flow-arrow">↓</span></a>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <style>.header-font { font-family: var(--font-heading); font-size: 1.25rem; letter-spacing: 1px; }</style>
+</body>
+</html>
