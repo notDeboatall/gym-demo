@@ -72,4 +72,112 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     injectBottomNav();
+
+    // ----------------------------------------
+    // Scroll-Driven Image Sequence Animation
+    // ----------------------------------------
+    const canvas = document.getElementById('hero-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const scrollSection = document.getElementById('hero-scroll-section');
+        const heroText = document.getElementById('hero-text');
+        
+        const frameCount = 133;
+        const currentFrame = index => (
+            `assets/frames/ezgif-frame-${index.toString().padStart(3, '0')}.jpg`
+        );
+        
+        const images = [];
+        let imagesLoaded = 0;
+        let animationReady = false;
+        
+        // Resize canvas to cover screen
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            if (imagesLoaded > 0 && images[currentIndex] && images[currentIndex].complete) {
+                renderImage(currentIndex);
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Emulate object-fit: cover
+        function renderImage(index) {
+            const img = images[index];
+            if (!img || !img.complete) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const canvasRatio = canvas.width / canvas.height;
+            const imgRatio = img.width / img.height;
+            
+            let drawWidth = canvas.width;
+            let drawHeight = canvas.height;
+            let offsetX = 0;
+            let offsetY = 0;
+            
+            if (canvasRatio > imgRatio) {
+                // Canvas is wider than image
+                drawHeight = canvas.width / imgRatio;
+                offsetY = (canvas.height - drawHeight) / 2;
+            } else {
+                // Canvas is taller than image
+                drawWidth = canvas.height * imgRatio;
+                offsetX = (canvas.width - drawWidth) / 2;
+            }
+            
+            ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        }
+        
+        let currentIndex = 0;
+        
+        // Preload images
+        for(let i = 1; i <= frameCount; i++) {
+            const img = new Image();
+            img.onload = () => {
+                imagesLoaded++;
+                if (imagesLoaded === 1) {
+                    resizeCanvas();
+                    renderImage(0); // Show first frame initially
+                }
+                if (imagesLoaded === frameCount) {
+                    animationReady = true;
+                }
+            };
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+        
+        // Scroll listener for sequence playback
+        window.addEventListener('scroll', () => {
+            if (!scrollSection) return;
+            
+            const rect = scrollSection.getBoundingClientRect();
+            // Start when top hits viewport top (0), end when bottom hits viewport bottom
+            const maxScroll = scrollSection.offsetHeight - window.innerHeight;
+            let scrollProgress = -rect.top / maxScroll;
+            
+            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+            
+            // Map progress to frame index
+            const targetIndex = Math.min(
+                frameCount - 1, 
+                Math.floor(scrollProgress * frameCount)
+            );
+            
+            if (targetIndex !== currentIndex && images[targetIndex] && images[targetIndex].complete) {
+                currentIndex = targetIndex;
+                requestAnimationFrame(() => renderImage(currentIndex));
+            }
+            
+            // Fade text on scroll
+            if (heroText) {
+                // Fade out text mostly within the first 30% of scroll
+                const textFader = Math.max(0, 1 - (scrollProgress * 3));
+                heroText.style.opacity = textFader;
+                heroText.style.transform = `translateY(${scrollProgress * 50}px)`;
+            }
+        });
+    }
+
 });
