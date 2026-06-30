@@ -92,10 +92,10 @@ document.addEventListener("DOMContentLoaded", function() {
         let animationReady = false;
         
         // Resize canvas to cover screen
-        let lastWidth = window.innerWidth;
+        let lastWidth = 0; // Start at 0 so the first resizeCanvas() call always runs
         function resizeCanvas() {
-            // Prevent canvas clearing & jumpiness on mobile due to URL bar expanding/contracting (which triggers resize on Y)
-            if (window.innerWidth < 992 && window.innerWidth === lastWidth) {
+            // On mobile, only resize when width changes (ignore height-only changes from URL bar show/hide)
+            if (window.innerWidth < 992 && lastWidth !== 0 && window.innerWidth === lastWidth) {
                 return;
             }
             lastWidth = window.innerWidth;
